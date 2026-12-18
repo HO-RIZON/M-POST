@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 MPOST = HERE.parent.parent
 MAIN = "minecraft:main"
-LICENSE_FILES = ("LICENSE", "NOTICE")
+LICENSE_FILES = ("LICENSE", "NOTICE", "THIRD_PARTY.md")
 EFFECTS = {"health": 1, "hunger": 2}
 
 

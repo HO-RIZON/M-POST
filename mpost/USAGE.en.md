@@ -13,6 +13,25 @@ python3 mpost/examples/vitals/build_vitals.py
 
 [Start the vitals example](#vitals) · [Troubleshooting](#support)
 
+## Requirements and limitations
+
+Publisher and support · RA-IDER (GitHub: HO-RIZON) · Discord: `@ra_ider`
+
+| Component | Requirement |
+|---|---|
+| Game | Minecraft Java Edition 26.3, single-player world with commands enabled |
+| Base packs | Matching Runtime resource pack (format 97.1) and Commands data pack (format 121.0) |
+| Rendering | The client must load the M-POST text vertex shader and run post effects. |
+| Render size | Corner Display input and the bus together require an internal render target at least 158 pixels wide and 235 pixels high. These thresholds come from code checks. |
+| Tools | The ZIPs run in vanilla without mods, plugins or Python. Source builds use Python 3.10+ and Pillow. |
+
+**Tested configuration** — macOS, Apple M1, 1920×1080. Minimum CPU, GPU and memory requirements have not been measured. Windows, Linux, other GPUs and sustained heavy workloads remain unverified.
+
+- Support covers single-player. Signal pixels may be visible at the top of the screen.
+- Packs overriding `minecraft:end_of_frame` or `minecraft:core/text` can interrupt reception or scene restoration. Place the matching Vitals Health and Hunger packs above Runtime.
+- CMD sends to GLSL. ACKs stay on the GPU, so commands cannot query delivery status.
+- Tick and frame rates differ. Pauses or slow rendering can skip intermediate values. Keep authoritative state in CMD and resend the latest snapshot on resume.
+
 ## Install and run
 
 Use a Minecraft Java 26.3 single-player test world with commands enabled. Put `M-POST-Runtime-Candidate-26.3.zip` in the client’s `resourcepacks/` directory and enable it. Disable older EOF and AB probe packs. Put `M-POST-Commands-26.3.zip` in the world’s `datapacks/` directory.
