@@ -1,0 +1,173 @@
+{
+  "targets": {
+    "state0": {
+      "width": 5,
+      "height": 1
+    },
+    "state1": {
+      "width": 5,
+      "height": 1
+    },
+    "state2": {
+      "width": 5,
+      "height": 1
+    },
+    "state3": {
+      "width": 5,
+      "height": 1
+    },
+    "state4": {
+      "width": 5,
+      "height": 1
+    },
+    "screen_scratch": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/seed",
+      "inputs": [],
+      "output": "state0"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/allocate",
+      "inputs": [
+        {
+          "sampler_name": "Previous",
+          "target": "state0"
+        }
+      ],
+      "output": "state1",
+      "uniforms": {
+        "ProbeRequest": [
+          {
+            "name": "Request",
+            "type": "vec4",
+            "value": [
+              3.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/allocate",
+      "inputs": [
+        {
+          "sampler_name": "Previous",
+          "target": "state1"
+        }
+      ],
+      "output": "state2",
+      "uniforms": {
+        "ProbeRequest": [
+          {
+            "name": "Request",
+            "type": "vec4",
+            "value": [
+              5.0,
+              2.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/allocate",
+      "inputs": [
+        {
+          "sampler_name": "Previous",
+          "target": "state2"
+        }
+      ],
+      "output": "state3",
+      "uniforms": {
+        "ProbeRequest": [
+          {
+            "name": "Request",
+            "type": "vec4",
+            "value": [
+              16.0,
+              3.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/allocate",
+      "inputs": [
+        {
+          "sampler_name": "Previous",
+          "target": "state3"
+        }
+      ],
+      "output": "state4",
+      "uniforms": {
+        "ProbeRequest": [
+          {
+            "name": "Request",
+            "type": "vec4",
+            "value": [
+              5.0,
+              4.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost_allocator:post/inspect",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "State",
+          "target": "state4"
+        }
+      ],
+      "output": "screen_scratch"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "screen_scratch"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

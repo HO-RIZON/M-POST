@@ -1,0 +1,194 @@
+{
+  "targets": {
+    "anchors": {
+      "width": 3,
+      "height": 1
+    },
+    "decoded": {
+      "width": 4,
+      "height": 1
+    },
+    "packet": {
+      "width": 7,
+      "height": 1,
+      "persistent": true
+    },
+    "next_packet": {
+      "width": 7,
+      "height": 1
+    },
+    "screen": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/corner_anchors",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "anchors",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              3.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decode",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Anchors",
+          "target": "anchors"
+        }
+      ],
+      "output": "decoded",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              3.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/latch",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Input",
+          "target": "decoded"
+        },
+        {
+          "sampler_name": "Previous",
+          "target": "packet"
+        }
+      ],
+      "output": "next_packet",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              3.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "next_packet"
+        }
+      ],
+      "output": "packet",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/cmd_sender",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Packet",
+          "target": "packet"
+        },
+        {
+          "sampler_name": "Words",
+          "target": "packet"
+        }
+      ],
+      "output": "screen",
+      "uniforms": {
+        "Transfer": [
+          {
+            "name": "Layout",
+            "type": "vec4",
+            "value": [
+              2.0,
+              3.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "screen"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

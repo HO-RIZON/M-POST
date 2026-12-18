@@ -1,0 +1,190 @@
+{
+  "targets": {
+    "anchors": {
+      "width": 3,
+      "height": 1
+    },
+    "decoded": {
+      "width": 4,
+      "height": 1
+    },
+    "control": {
+      "width": 2,
+      "height": 1,
+      "persistent": true
+    },
+    "updated": {
+      "width": 2,
+      "height": 1
+    },
+    "screen": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/corner_anchors",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "anchors",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              5.0,
+              6.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decode",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Anchors",
+          "target": "anchors"
+        }
+      ],
+      "output": "decoded",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              5.0,
+              6.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/control",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Input",
+          "target": "decoded"
+        },
+        {
+          "sampler_name": "Previous",
+          "target": "control"
+        }
+      ],
+      "output": "updated",
+      "uniforms": {
+        "ControlRoute": [
+          {
+            "name": "Route",
+            "type": "vec4",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "updated"
+        }
+      ],
+      "output": "control",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/control_bus",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Control",
+          "target": "control"
+        }
+      ],
+      "output": "screen",
+      "uniforms": {
+        "ControlRoute": [
+          {
+            "name": "Route",
+            "type": "vec4",
+            "value": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "screen"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

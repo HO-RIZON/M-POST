@@ -1,0 +1,292 @@
+{
+  "targets": {
+    "anchors": {
+      "width": 3,
+      "height": 1
+    },
+    "decoded": {
+      "width": 4,
+      "height": 1
+    },
+    "packet": {
+      "width": 7,
+      "height": 1,
+      "persistent": true
+    },
+    "next_packet": {
+      "width": 7,
+      "height": 1
+    },
+    "screen": {},
+    "samples": {
+      "width": 32,
+      "height": 32
+    },
+    "words": {
+      "width": 768,
+      "height": 1,
+      "persistent": true
+    },
+    "next_words": {
+      "width": 768,
+      "height": 1
+    }
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/corner_anchors",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "anchors",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              10.0,
+              8.0,
+              1.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/grid",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Anchors",
+          "target": "anchors"
+        }
+      ],
+      "output": "samples",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              10.0,
+              8.0,
+              1.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/grid_header",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Anchors",
+          "target": "anchors"
+        },
+        {
+          "sampler_name": "Samples",
+          "target": "samples"
+        }
+      ],
+      "output": "decoded",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              10.0,
+              8.0,
+              1.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/latch",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Input",
+          "target": "decoded"
+        },
+        {
+          "sampler_name": "Previous",
+          "target": "packet"
+        }
+      ],
+      "output": "next_packet",
+      "uniforms": {
+        "Lane": [
+          {
+            "name": "Codec",
+            "type": "vec4",
+            "value": [
+              10.0,
+              8.0,
+              1.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/grid_store",
+      "inputs": [
+        {
+          "sampler_name": "OldMeta",
+          "target": "packet"
+        },
+        {
+          "sampler_name": "NewMeta",
+          "target": "next_packet"
+        },
+        {
+          "sampler_name": "Decoded",
+          "target": "decoded"
+        },
+        {
+          "sampler_name": "Samples",
+          "target": "samples"
+        },
+        {
+          "sampler_name": "Previous",
+          "target": "words"
+        }
+      ],
+      "output": "next_words"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "next_words"
+        }
+      ],
+      "output": "words",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "next_packet"
+        }
+      ],
+      "output": "packet",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/cmd_sender",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Packet",
+          "target": "packet"
+        },
+        {
+          "sampler_name": "Words",
+          "target": "words"
+        }
+      ],
+      "output": "screen",
+      "uniforms": {
+        "Transfer": [
+          {
+            "name": "Layout",
+            "type": "vec4",
+            "value": [
+              768.0,
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "screen"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

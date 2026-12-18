@@ -1,0 +1,883 @@
+{
+  "targets": {
+    "clock": {
+      "width": 1,
+      "height": 1
+    },
+    "last": {
+      "width": 2,
+      "height": 1,
+      "persistent": true
+    },
+    "new_time": {
+      "width": 2,
+      "height": 1
+    },
+    "gate": {
+      "width": 1,
+      "height": 1
+    },
+    "new_arm": {
+      "width": 1,
+      "height": 1
+    },
+    "roster": {
+      "width": 9,
+      "height": 2,
+      "persistent": true
+    },
+    "new_roster": {
+      "width": 9,
+      "height": 2
+    },
+    "armed": {
+      "width": 1,
+      "height": 1,
+      "persistent": true
+    },
+    "saved": {
+      "width": 158,
+      "height": 73,
+      "persistent": true
+    },
+    "capture": {
+      "width": 158,
+      "height": 73
+    },
+    "records": {
+      "width": 5,
+      "height": 9,
+      "persistent": true
+    },
+    "first": {
+      "width": 5,
+      "height": 9
+    },
+    "second": {
+      "width": 5,
+      "height": 9
+    },
+    "bitmap": {
+      "width": 64,
+      "height": 128
+    },
+    "ram": {
+      "width": 256,
+      "height": 1024,
+      "persistent": true
+    },
+    "next_ram": {
+      "width": 256,
+      "height": 1024
+    },
+    "screen": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/clock",
+      "inputs": [],
+      "output": "clock"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/gate",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Clock",
+          "target": "clock"
+        },
+        {
+          "sampler_name": "Last",
+          "target": "last"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "records"
+        }
+      ],
+      "output": "gate"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/snapshot",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Saved",
+          "target": "saved"
+        }
+      ],
+      "output": "capture"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "capture"
+        }
+      ],
+      "output": "saved",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "records"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "records"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "first",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              0.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "second",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              1.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "first",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              2.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "second",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              3.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "first",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              4.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "second",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              5.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "first",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              6.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "second",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              7.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/bitmap",
+      "inputs": [
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        }
+      ],
+      "output": "bitmap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/decide",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "second"
+        },
+        {
+          "sampler_name": "Bitmap",
+          "target": "bitmap"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "first",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              8.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/expire",
+      "inputs": [
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "first"
+        }
+      ],
+      "output": "records",
+      "uniforms": {
+        "Policy": [
+          {
+            "name": "Settings",
+            "type": "vec4",
+            "value": [
+              0.0,
+              120.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/store",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "records"
+        },
+        {
+          "sampler_name": "Ram",
+          "target": "ram"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "next_ram"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "next_ram"
+        }
+      ],
+      "output": "ram",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/roster",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Previous",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "new_roster"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "new_roster"
+        }
+      ],
+      "output": "roster",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/exchange",
+      "inputs": [
+        {
+          "sampler_name": "Scene",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Saved",
+          "target": "saved"
+        },
+        {
+          "sampler_name": "Records",
+          "target": "records"
+        },
+        {
+          "sampler_name": "Ram",
+          "target": "ram"
+        },
+        {
+          "sampler_name": "Armed",
+          "target": "armed"
+        },
+        {
+          "sampler_name": "Roster",
+          "target": "roster"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "screen"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/arm",
+      "inputs": [
+        {
+          "sampler_name": "Armed",
+          "target": "armed"
+        },
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        }
+      ],
+      "output": "new_arm"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "new_arm"
+        }
+      ],
+      "output": "armed",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mpost:post/time_commit",
+      "inputs": [
+        {
+          "sampler_name": "Gate",
+          "target": "gate"
+        },
+        {
+          "sampler_name": "Clock",
+          "target": "clock"
+        },
+        {
+          "sampler_name": "Last",
+          "target": "last"
+        }
+      ],
+      "output": "new_time"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "new_time"
+        }
+      ],
+      "output": "last",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "screen"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
