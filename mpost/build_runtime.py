@@ -180,5 +180,5 @@ if __name__ == "__main__":
     if not 1 <= args.timeout <= 65535:
         parser.error("timeout must be between 1 and 65535")
     build(args.timeout)
-    print("Build the local resource pack with local_runtime.py and your client JAR.")
+    archive(ROOT / "runtime", "M-POST-Runtime-Candidate-26.3.zip")
     archive(ROOT / "commands", "M-POST-Commands-26.3.zip")

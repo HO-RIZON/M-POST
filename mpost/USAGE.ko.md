@@ -2,13 +2,10 @@
 
 M-POST is an unofficial project. It is not approved by or associated with Mojang or Microsoft.
 
-## 최초 설치
-
-소스 압축을 풀고 저장소 루트에서 Python 3.10 이상과 Pillow를 사용하세요. 아래 마지막 인수는 본인 컴퓨터의 26.3 클라이언트 JAR 경로로 바꿉니다. Runtime ZIP은 개인 설치용이며 재배포에서 제외합니다. 기본 두 ZIP은 mpost/에, 예제 세 ZIP은 mpost/examples/vitals/dist/에 생성됩니다.
+설치용 ZIP은 압축을 풀지 않고 아래 절차에 따라 적용합니다. 소스에서 직접 빌드하는 경우에만 Python 3.10 이상과 Pillow를 준비하고 저장소 루트에서 다음 명령을 실행하세요.
 
 ```sh
 python3 mpost/build_runtime.py
-python3 mpost/local_runtime.py "/path/to/26.3.jar"
 python3 mpost/examples/vitals/build_vitals.py
 ```
 

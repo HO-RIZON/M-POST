@@ -2,13 +2,10 @@
 
 M-POST is an unofficial project. It is not approved by or associated with Mojang or Microsoft.
 
-## First installation
-
-Extract the source and run these commands at the repository root with Python 3.10+ and Pillow. Replace the JAR path with your installed 26.3 client. Keep the generated Runtime ZIP local. The base packs appear under mpost/ and the examples under mpost/examples/vitals/dist/.
+Install the supplied ZIPs directly as described below. Only source builds require Python 3.10+ and Pillow. Run these commands from the repository root to rebuild.
 
 ```sh
 python3 mpost/build_runtime.py
-python3 mpost/local_runtime.py "/path/to/26.3.jar"
 python3 mpost/examples/vitals/build_vitals.py
 ```
 
