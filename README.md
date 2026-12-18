@@ -11,7 +11,9 @@ Vanilla Minecraft Java 26.3 CMD → GLSL and GLSL → GLSL transport preview.
 
 ## 실행 사양과 기술적 한계
 
-제작·배포 및 지원 · RA-IDER (GitHub: HO-RIZON) · Discord: `@ra_ider`
+제작·배포 및 지원 · RA-IDER (GitHub: HO-RIZON)
+
+문의 이메일 · [hurb.project.contact@gmail.com](mailto:hurb.project.contact@gmail.com) · Discord `@ra_ider`
 
 | 항목 | 사용 조건 |
 |---|---|
@@ -30,7 +32,9 @@ Vanilla Minecraft Java 26.3 CMD → GLSL and GLSL → GLSL transport preview.
 
 ## Requirements and limitations
 
-Publisher and support · RA-IDER (GitHub: HO-RIZON) · Discord: `@ra_ider`
+Publisher and support · RA-IDER (GitHub: HO-RIZON)
+
+Support email · [hurb.project.contact@gmail.com](mailto:hurb.project.contact@gmail.com) · Discord `@ra_ider`
 
 | Component | Requirement |
 |---|---|

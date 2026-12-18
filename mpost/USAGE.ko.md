@@ -15,7 +15,9 @@ python3 mpost/examples/vitals/build_vitals.py
 
 ## 실행 사양과 기술적 한계
 
-제작·배포 및 지원 · RA-IDER (GitHub: HO-RIZON) · Discord: `@ra_ider`
+제작·배포 및 지원 · RA-IDER (GitHub: HO-RIZON)
+
+문의 이메일 · [hurb.project.contact@gmail.com](mailto:hurb.project.contact@gmail.com) · Discord `@ra_ider`
 
 | 항목 | 사용 조건 |
 |---|---|

@@ -15,7 +15,9 @@ python3 mpost/examples/vitals/build_vitals.py
 
 ## Requirements and limitations
 
-Publisher and support · RA-IDER (GitHub: HO-RIZON) · Discord: `@ra_ider`
+Publisher and support · RA-IDER (GitHub: HO-RIZON)
+
+Support email · [hurb.project.contact@gmail.com](mailto:hurb.project.contact@gmail.com) · Discord `@ra_ider`
 
 | Component | Requirement |
 |---|---|
