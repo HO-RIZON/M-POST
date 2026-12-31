@@ -1,0 +1,6 @@
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_3]
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_4]
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_5]
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_9]
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_10]
+kill @e[type=minecraft:text_display,tag=mpost_fixture,tag=mpost_corner_11]

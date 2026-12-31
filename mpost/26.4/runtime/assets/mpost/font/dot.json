@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "mpost:font/dot.png",
+      "height": 1,
+      "ascent": 1,
+      "chars": [
+        "\ue000"
+      ]
+    }
+  ]
+}
